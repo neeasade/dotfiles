@@ -25,8 +25,7 @@
   [["-t" "--timeout TIMEOUT" "set timeout"]
    ["-r" "--raw" "trim the output string"]
    ["-q" "--quiet" "do not print the result of sexp"]
-   ;; todo
-   ["-f" "--function" "call a function with script args as function args"]
+   ["-f" "--function FUNCTION" "call a function with script args as function args"]
    ["-b" "--batch" "run lisp in batch mode"]
    ["-w" "--window" "run lisp in batch mode with a window"]
    ["-v" "--verbose" "verbose mode"]
@@ -156,6 +155,9 @@
                      arguments))
         (let [{:keys [options errors arguments]} (cli/parse-opts *command-line-args* cli-options)
               [lisp & extra-args] arguments
+              lisp (if (:function options)
+                     (format "(%s %s)" (:function options) lisp)
+                     lisp)
               lisp (format "(let ((*stdin-file* %s) (default-directory %s)) %s)" (pr-str stdin-file) (pr-str cwd) (or lisp "nil"))]
           (def verbose? (:verbose options))
           (run! stderr errors)

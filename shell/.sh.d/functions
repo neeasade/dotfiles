@@ -5,6 +5,24 @@ d() {
   cd "$(echo "$dir" | sed "s#~#$HOME##")"
 }
 
+docker-kill-all() {
+  docker ps | awk '{print $1}' | map docker kill
+}
+
+comment() {
+  return 1
+
+  # lifetime lifetime (60 bytes @ 0x0320)
+
+  start=10
+  for item in baleCount secCount avgWeight totalWeight baleCut baleUncut twineUsage; do
+    # vdo eepromask get lifetime "$item"
+    vdo eepromask set lifetime "$item" "$start"
+    start=$((start + 10))
+  done
+
+}
+
 bplain() {
   magick -size 100x100 "xc:$(theme -q color.focused.background)" /tmp/plain.png
   feh --bg-tile /tmp/plain.png
@@ -12,6 +30,10 @@ bplain() {
 
 alias bsolid=bplain
 alias bgplain=bplain
+
+cpuload(){
+  top -b -n 1 | awk '/%Cpu/{print $2 + $4}'
+}
 
 task() {
   if cdu Taskfile.yml; then
@@ -21,10 +43,23 @@ task() {
 
 map() {
   # replaces "mapitem" argument with the iterated line if present in the args
+  # else just calls it on the end ala xargs
   local l a arg
   while IFS= read -r l || [ -n "$l" ]; do
     a=(); for arg in "$@"; do a+=("${arg/#mapitem/$l}"); done
+    # doing this compare inside every loop is wasteful
     [[ " $* " =~ " mapitem " ]] && "${a[@]}" || "${a[@]}" "$l"
+  done
+}
+
+# "map verbose?"
+mapv() {
+  # replaces "mapitem" argument with the iterated line if present in the args
+  # else just calls it on the end ala xargs
+  local l a arg
+  while IFS= read -r l || [ -n "$l" ]; do
+    a=(); for arg in "$@"; do a+=("${arg/#mapitem/$l}"); done
+    [[ " $* " =~ " mapitem " ]] && vdo "${a[@]}" || vdo "${a[@]}" "$l"
   done
 }
 
