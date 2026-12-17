@@ -4,6 +4,12 @@ git_current_branch() {
   git rev-parse --abbrev-ref HEAD
 }
 
+git-reset-submodules() {
+  vdo git submodule update --init --recursive --checkout "$@"
+}
+
+alias grsm='git-reset-submodules'
+
 gdrb() { # git delete remote branch
   echo "git push origin --delete $*"
   printf "run the above command to DELETE remote branch? (y to confirm):"
@@ -14,7 +20,6 @@ gdrb() { # git delete remote branch
     echo "Not running command"
   fi
 }
-
 
 alias gst='git status'
 alias grv='git remote -v'

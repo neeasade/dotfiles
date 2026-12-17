@@ -3,3 +3,13 @@
 og=$1
 shift
 "$(type -a "$og" | tail -n 1 | sed -E "s/${og}//;s/ is //;")" "$@"
+
+
+# graveyard of variations that don't quite do it:
+
+# "$(type -a "$og" | awk 'END{print $NF}')" "$@"
+# og=$(type -a "$1")
+# og=${og##*
+# }
+# shift
+# echo exec "${og#* is }" "$@"

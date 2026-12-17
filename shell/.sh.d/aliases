@@ -33,8 +33,18 @@ mkcd() {
   pwd
 }
 
-alias eemacs='TERM=alacritty-direct djoin emacs bash -c "emacs -nw"'
 alias ec='TERM=alacritty-direct emacsclient -t'
+
+# alias eemacs='TERM=alacritty-direct djoin emacs bash -c "emacs -nw"'
+eemacs() {
+  # somehow this eln file keeps compiling wrong
+  cd "$HOME/.emacs.d/var/eln-cache/31.0.90-fd174598"
+  silent rm init-*.eln
+
+  # ensure we are in wsl filesystem when we start
+  cd
+  TERM=alacritty-direct djoin emacs bash -c "emacs -nw"
+}
 
 alias mimetype='file --mime-type -b'
 

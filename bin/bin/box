@@ -1,5 +1,6 @@
 #!/usr/bin/env bb
 ;; wrap things in a box!!!!1!!!!
+;; todo: idea: shadows, via another env variable
 
 (ns box
   (:require [clojure.string :as string]

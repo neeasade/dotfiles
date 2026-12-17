@@ -4,6 +4,10 @@
 cur_shell=$(ps | grep $$ | head -n 1 | awk  '{print $NF}')
 cur_shell=${cur_shell##*/}
 
+# if [[ "${INSIDE_EMACS%%,*}" = 'ghostel' ]]; then
+#    source "/home/neeasade/.emacs.d/straight/repos/ghostel/etc/shell/ghostel.bash"
+# fi
+
 if has direnv; then
   eval "$(direnv hook $cur_shell)"
 fi
